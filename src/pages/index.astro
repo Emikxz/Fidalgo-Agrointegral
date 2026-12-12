@@ -1,24 +1,16 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro"
 import { company } from "../data/company"
 ---
 
-<html lang="es-AR">
-	<head>
-		<meta charset="utf-8" />
+<BaseLayout
+    title="Servicios con drones agrícolas"
+    description={`Servicios de pulverización, siembra, aplicación selectiva y mapeo con drones agrícolas en ${company.location.city}, ${company.location.province}.`}
+>
+    <h1>{company.name}</h1>
 
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-
-		<title>{company.name} | Servicios con drones agrícolas</title>
-	</head>
-	<body>
-		<h1>{company.name}</h1>
-
-		<p>
-			Servicios con drones agrícolas en {company.location.city}, {company.location.province}
-		</p>
-	</body>
-</html>
+    <p>
+        Servicios con drones agrícolas en
+        {company.location.city}, {company.location.province}.
+    </p>
+</BaseLayout>
