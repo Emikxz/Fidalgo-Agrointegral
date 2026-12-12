@@ -4,14 +4,14 @@
 
 :root {
     /* Colores corporativos */
-    --color-primary: #8BC34A;
-    --color-secondary: #3D5A6F;
+    --color-primary: #8bc34a;
+    --color-secondary: #3d5a6f;
 
     /* Colores complementarios */
-    --color-accent: #C3EB5C;
+    --color-accent: #c3eb5c;
     --color-dark: #152232;
-    --color-white: #FFFFFF;
-    --color-light: #F5F7F8;
+    --color-white: #ffffff;
+    --color-light: #f5f7f8;
 
     /* Tipografía */
     --font-primary: "DM Sans Variable", Arial, sans-serif;
@@ -120,10 +120,7 @@ h3 {
 ======================================== */
 
 .container {
-    width: min(
-        100% - (var(--container-padding) * 2),
-        var(--container-max-width)
-    );
+    width: min(100% - (var(--container-padding) * 2), var(--container-max-width));
     /* - width: min() selecciona el menor de los dos valores.
         - 100% - (padding * 2) reserva espacio a ambos lados.
         - 1440px establece nuestro ancho máximo de contenido.

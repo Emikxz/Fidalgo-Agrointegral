@@ -1,0 +1,9 @@
+# Dependencias
+node_modules/
+
+# Archivos generados por Astro
+.astro/
+dist/
+
+# Archivo generado por npm
+package-lock.json

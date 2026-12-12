@@ -9,15 +9,15 @@ export const company = {
     location: {
         city: "Villa Mercedes",
         province: "San Luis",
-        country: "Argentina"
+        country: "Argentina",
     },
 
     contact: {
         email: "fidalgoagrointegral@gmail.com",
-        whatsapp: "5492657714618"
+        whatsapp: "5492657714618",
     },
 
     socialMedia: {
-        instagram: "https://www.instagram.com/fidalgoagrointegral/"
-    }
+        instagram: "https://www.instagram.com/fidalgoagrointegral/",
+    },
 } as const;
