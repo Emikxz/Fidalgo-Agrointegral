@@ -1,18 +1,24 @@
 ---
-const companyName = "Fidalgo Agrointegral"
+import { company } from "../data/company"
 ---
 
 <html lang="es-AR">
 	<head>
 		<meta charset="utf-8" />
+
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{companyName}| Servicios con drones agrícolas</title>
+
+		<title>{company.name} | Servicios con drones agrícolas</title>
 	</head>
 	<body>
-		<h1>{companyName}</h1>
-		<p>Servicios con drones agrícolas en Villa Mercedes, San Luis.</p>
+		<h1>{company.name}</h1>
+
+		<p>
+			Servicios con drones agrícolas en {company.location.city}, {company.location.province}
+		</p>
 	</body>
 </html>
