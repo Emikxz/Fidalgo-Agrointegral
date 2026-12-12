@@ -7,10 +7,13 @@ import { company } from "../data/company"
     title="Servicios con drones agrícolas"
     description={`Servicios de pulverización, siembra, aplicación selectiva y mapeo con drones agrícolas en ${company.location.city}, ${company.location.province}.`}
 >
-    <h1>{company.name}</h1>
+	<div class="container">
+		<h1>{company.name}</h1>
 
-    <p>
-        Servicios con drones agrícolas en
-        {company.location.city}, {company.location.province}.
-    </p>
+		<p>
+			Servicios con drones agrícolas en
+			{company.location.city}, {company.location.province}.
+		</p>
+	</div>
+
 </BaseLayout>

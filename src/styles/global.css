@@ -1,0 +1,153 @@
+/* ========================================
+   VARIABLES GLOBALES
+======================================== */
+
+:root {
+    /* Colores corporativos */
+    --color-primary: #8BC34A;
+    --color-secondary: #3D5A6F;
+
+    /* Colores complementarios */
+    --color-accent: #C3EB5C;
+    --color-dark: #152232;
+    --color-white: #FFFFFF;
+    --color-light: #F5F7F8;
+
+    /* Tipografía */
+    --font-primary: "DM Sans Variable", Arial, sans-serif;
+
+    /* Dimensiones */
+    --container-max-width: 1440px;
+    --container-padding: clamp(20px, 5vw, 80px);
+
+    /* Bordes */
+    --radius-small: 8px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+
+    /* Transiciones */
+    --transition-normal: 0.3s ease;
+}
+
+/* ========================================
+   RESET Y ESTILOS BASE
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* Incluye el padding y los bordes dentro de las dimensiones establecidas. */
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+    margin: 0; /* Elimina márgenes predeterminados de determinados elementos. */
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: 1rem; /* Utiliza el tamaño base configurado en el navegador. */
+    line-height: 1.6; /* Mejora la separación entre líneas de texto. */
+
+    color: var(--color-dark);
+    background-color: var(--color-white);
+
+    min-height: 100vh; /* Establece una altura mínima equivalente a la ventana. */
+}
+
+img,
+picture,
+video {
+    display: block;
+    max-width: 100%; /* Evita que las imágenes excedan el ancho disponible. */
+}
+
+img,
+video {
+    height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit; /* Permite que los controles hereden la tipografía. */
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ========================================
+   TIPOGRAFÍA
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.15;
+    font-weight: 700;
+    text-wrap: balance; /* Intenta distribuir de manera equilibrada las palabras cuando un título ocupa varias líneas. */
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+h2 {
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    letter-spacing: -0.03em; /* Controla el espacio entre caracteres. Los valores negativos nos permiten conseguir títulos ligeramente más compactos. */
+}
+
+h3 {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+/* ========================================
+   CONTENEDOR GENERAL
+======================================== */
+
+.container {
+    width: min(
+        100% - (var(--container-padding) * 2),
+        var(--container-max-width)
+    );
+    /* - width: min() selecciona el menor de los dos valores.
+        - 100% - (padding * 2) reserva espacio a ambos lados.
+        - 1440px establece nuestro ancho máximo de contenido.
+     */
+
+    margin-inline: auto; /* Centra horizontalmente el contenedor. */
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
