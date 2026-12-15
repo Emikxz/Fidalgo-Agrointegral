@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import { company } from "../data/company";
+
+import logo from "../assets/images/brand/logo.png";
+import logoLight from "../assets/images/brand/logo-light.png";
+
+/**
+ * Propiedades del logo corporativo.
+ */
+interface Props {
+    variant?: "default" | "light";
+    width?: number;
+}
+
+const { variant = "default", width = 220 } = Astro.props;
+
+const selectedLogo = variant === "light" ? logoLight : logo;
+---
+
+<Image
+    src={selectedLogo}
+    alt={company.name}
+    width={width}
+    densities={[1, 2]}
+    format="png"
+    loading="eager"
+/>
