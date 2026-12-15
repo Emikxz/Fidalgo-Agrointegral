@@ -334,7 +334,6 @@ const navigationLinks = [
 </style>
 
 <script>
-    import { set } from "astro:schema";
 
     const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
 
@@ -462,7 +461,7 @@ const navigationLinks = [
         /**
          * Detecta cambios entre la vista movil y escritorio
          */
-        const mobileViewPort = window.matchMedia("(max-width: 1000px");
+        const mobileViewPort = window.matchMedia("(max-width: 1000px)");
 
         mobileViewPort.addEventListener("change", () => {
             setMenuOpen(false);
