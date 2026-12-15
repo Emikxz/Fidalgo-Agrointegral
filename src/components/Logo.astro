@@ -1,8 +1,17 @@
 ---
-import { Image } from "astro:assets"; // Componente propio de astro para trabajar con imágenes
+import BaseLayout from "../layouts/BaseLayout.astro";
 import { company } from "../data/company";
-
-import logo from "../assets/images/brand/logo.png";
 ---
 
-<Image src={logo} alt={company.name} width={220} densities={[1, 2]} format="png" loading="eager" />
+<BaseLayout
+    title="Servicios con drones agrícolas"
+    description={`Servicios de pulverización, siembra, aplicación selectiva y mapeo con drones agrícolas en ${company.location.city}, ${company.location.province}.`}
+>
+    <div class="container">
+        <h1>{company.name}</h1>
+
+        <p>
+            Servicios con drones agrícolas en {company.location.city}, {company.location.province}.
+        </p>
+    </div>
+</BaseLayout>

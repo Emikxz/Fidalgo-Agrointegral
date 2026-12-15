@@ -8,13 +8,25 @@ import Logo from "../components/Logo.astro";
     title="Servicios con drones agrícolas"
     description={`Servicios de pulverización, siembra, aplicación selectiva y mapeo con drones agrícolas en ${company.location.city}, ${company.location.province}.`}
 >
-    <div class="container">
+    <div class="logo-preview">
         <Logo />
+    </div>
 
-        <h1>{company.name}</h1>
-
-        <p>
-            Servicios con drones agrícolas en {company.location.city}, {company.location.province}.
-        </p>
+    <div class="logo-preview dark">
+        <Logo variant="light" />
     </div>
 </BaseLayout>
+
+<style>
+    .logo-preview {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 50vh;
+        padding: 20px;
+    }
+
+    .dark {
+        background-color: var(--color-dark);
+    }
+</style>
