@@ -1,0 +1,8 @@
+---
+import { Image } from "astro:assets"; // Componente propio de astro para trabajar con imágenes
+import { company } from "../data/company";
+
+import logo from "../assets/images/brand/logo.png";
+---
+
+<Image src={logo} alt={company.name} width={220} densities={[1, 2]} format="png" loading="eager" />
