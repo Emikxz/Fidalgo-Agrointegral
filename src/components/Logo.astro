@@ -1,17 +1,28 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 import { company } from "../data/company";
+
+import logo from "../assets/images/brand/logo.png";
+import logoLight from "../assets/images/brand/logo-light.png";
+
+/**
+ * Propiedades del logo corporativo.
+ */
+interface Props {
+    variant?: "default" | "light";
+    width?: number;
+}
+
+const { variant = "default", width = 220 } = Astro.props;
+
+const selectedLogo = variant === "light" ? logoLight : logo;
 ---
 
-<BaseLayout
-    title="Servicios con drones agrícolas"
-    description={`Servicios de pulverización, siembra, aplicación selectiva y mapeo con drones agrícolas en ${company.location.city}, ${company.location.province}.`}
->
-    <div class="container">
-        <h1>{company.name}</h1>
-
-        <p>
-            Servicios con drones agrícolas en {company.location.city}, {company.location.province}.
-        </p>
-    </div>
-</BaseLayout>
+<Image
+    src={selectedLogo}
+    alt={company.name}
+    width={width}
+    densities={[1, 2]}
+    format="png"
+    loading="eager"
+/>
