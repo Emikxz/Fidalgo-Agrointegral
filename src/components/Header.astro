@@ -1,5 +1,7 @@
 ---
 import Logo from "./Logo.astro";
+import WhatsAppButton from "./WhatsAppButton.astro";
+
 /**
  * Enlaces principales de navegación.
  */
@@ -31,6 +33,11 @@ const navigationLinks = [
                 ))}
             </ul>
         </nav>
+
+        <!-- BOTON DE CONTACTO -->
+        <div class="header-contact">
+            <WhatsAppButton />
+        </div>
     </div>
 </header>
 
@@ -155,6 +162,18 @@ const navigationLinks = [
         outline-color: var(--color-accent);
     }
 
+    /* ---------- BOTÓN DE CONTACTO ---------- */
+
+    .header-contact {
+        justify-self: end;
+    }
+
+    @media (width > 1000px) {
+        .header.is-compact .header-contact {
+            --whatsapp-padding: 10px 18px;
+        }
+    }
+
     /* ---------- RESPONSIVE PROVISIONAL ---------- */
 
     @media (max-width: 1000px) {
@@ -181,6 +200,10 @@ const navigationLinks = [
             justify-content: center;
             flex-wrap: wrap;
             gap: 12px 24px;
+        }
+
+        .header-contact {
+            justify-self: center;
         }
     }
 </style>

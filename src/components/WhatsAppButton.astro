@@ -1,0 +1,111 @@
+---
+import WhatsAppIcon from "../assets/icons/whatsapp.svg";
+import { company } from "../data/company";
+
+/**
+ * Propiedades del botón de contacto por whatsapp
+ */
+interface Propos {
+    label?: string;
+    message?: string;
+    variant?: "primary" | "secondary";
+}
+
+const {
+    label = "Pedir presupuesto",
+    message = `Hola, vi la página de ${company.name} y quisiera pedir un presupuesto.`,
+    variant = "primary",
+} = Astro.props;
+
+/**
+ * Genera el enlace de WhatsApp con el mensaje codificado.
+ */
+const whatsappUrl = `https://wa.me/${company.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+---
+
+<a
+    href={whatsappUrl}
+    class:list={["whatsapp-button", variant]}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${label} por WhatsApp (abre en otra pestaña)`}
+>
+    <WhatsAppIcon width={24} height={24} fill="currentColor" aria-hidden="true" />
+
+    <span>{label}</span>
+</a>
+
+<style>
+    /* ---------- BOTÓN WHATSAPP ---------- */
+
+    .whatsapp-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        padding: var(--whatsapp-padding, 14px 24px);
+        border-radius: 50px;
+
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.2;
+
+        text-decoration: none;
+        white-space: nowrap;
+
+        transition:
+            background-color var(--transition-normal),
+            transform var(--transition-normal),
+            box-shadow var(--transition-normal),
+            padding var(--transition-normal);
+    }
+
+    /* ---------- VARIANTE PRINCIPAL ---------- */
+
+    .whatsapp-button.primary {
+        background-color: var(--color-accent);
+        color: var(--color-dark);
+    }
+
+    .whatsapp-button.primary:hover {
+        background-color: #d2f578;
+        box-shadow: 0 6px 20px rgb(195 235 92 / 25%);
+    }
+
+    /* ---------- VARIANTE SECUNDARIA ---------- */
+
+    .whatsapp-button.secondary {
+        background-color: var(--color-dark);
+        color: var(--color-white);
+    }
+
+    .whatsapp-button.secondary:hover {
+        background-color: var(--color-secondary);
+        box-shadow: 0 6px 20px rgb(21 34 50 / 20%);
+    }
+
+    /* ---------- INTERACCIONES ---------- */
+
+    .whatsapp-button:hover {
+        transform: translateY(-2px);
+    }
+
+    .whatsapp-button:active {
+        transform: translateY(0);
+    }
+
+    .whatsapp-button:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: -6px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+
+    @media (max-width: 768px) {
+        .whatsapp-button {
+            padding: 12px 18px;
+            font-size: 0.9375rem;
+        }
+    }
+</style>
