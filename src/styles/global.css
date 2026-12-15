@@ -22,6 +22,7 @@
 
     --header-height: 117px;
     --header-height-compact: 80px;
+    --header-height-mobile: 76px;
 
     /* Bordes */
     --radius-small: 8px;
@@ -159,6 +160,6 @@ h3 {
 
 @media (max-width: 1000px) {
     html {
-        scroll-padding-top: 200px;
+        scroll-padding-top: var(--header-height-mobile);
     }
 }
