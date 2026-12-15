@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/dm-sans";
 import "../styles/global.css";
+import Header from "../components/Header.astro";
 
 import { company } from "../data/company";
 
@@ -28,7 +29,9 @@ const { title, description } = Astro.props;
         <title>{company.name} | {title}</title>
     </head>
 
-    <body>
+    <body id="inicio">
+        <Header />
+
         <main>
             <slot />
         </main>

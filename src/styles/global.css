@@ -20,6 +20,9 @@
     --container-max-width: 1440px;
     --container-padding: clamp(20px, 5vw, 80px);
 
+    --header-height: 117px;
+    --header-height-compact: 80px;
+
     /* Bordes */
     --radius-small: 8px;
     --radius-medium: 16px;
@@ -49,6 +52,11 @@ h6,
 p,
 figure {
     margin: 0; /* Elimina márgenes predeterminados de determinados elementos. */
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height-compact);
 }
 
 body {
@@ -146,5 +154,11 @@ h3 {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 1000px) {
+    html {
+        scroll-padding-top: 200px;
     }
 }

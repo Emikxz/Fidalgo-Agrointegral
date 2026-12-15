@@ -8,10 +8,34 @@ import { company } from "../data/company";
     description={`Servicios de pulverización, siembra, aplicación selectiva y mapeo con drones agrícolas en ${company.location.city}, ${company.location.province}.`}
 >
     <div class="container">
-        <h1>{company.name}</h1>
+        <section>
+            <h1>{company.name}</h1>
 
-        <p>
-            Servicios con drones agrícolas en {company.location.city}, {company.location.province}.
-        </p>
+            <p>
+                Servicios con drones agrícolas en {company.location.city},{" "}
+                {company.location.province}.
+            </p>
+        </section>
+
+        <section id="servicios">
+            <h2>Servicios</h2>
+        </section>
+
+        <section id="insumos">
+            <h2>Insumos</h2>
+        </section>
+
+        <section id="nosotros">
+            <h2>Nosotros</h2>
+        </section>
     </div>
 </BaseLayout>
+
+<style>
+    /* Estilos temporales para probar la navegación */
+
+    section {
+        min-height: 80vh;
+        padding-block: 60px;
+    }
+</style>
