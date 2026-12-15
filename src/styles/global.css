@@ -51,6 +51,10 @@ figure {
     margin: 0; /* Elimina márgenes predeterminados de determinados elementos. */
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: var(--font-primary);
     font-size: 1rem; /* Utiliza el tamaño base configurado en el navegador. */
