@@ -21,22 +21,38 @@ const navigationLinks = [
             <Logo variant="light" width={200} />
         </a>
 
-        <!--Navegación Principal -->
-        <nav class="header-nav" aria-label="Navegación principal">
-            <ul class="nav-list">
-                {navigationLinks.map((link) => (
-                    <li>
-                        <a href={link.href} class="nav-link">
-                            {link.label}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </nav>
+        <!-- Botón del menú móvil -->
+        <button
+            type="button"
+            class="menu-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-controls="header-menu"
+            aria-expanded="false"
+            hidden
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-        <!-- BOTON DE CONTACTO -->
-        <div class="header-contact">
-            <WhatsAppButton />
+        <div class="header-menu" id="header-menu">
+            <!-- Navegación principal -->
+            <nav class="header-nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    {navigationLinks.map((link) => (
+                        <li>
+                            <a href={link.href} class="nav-link">
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+
+            <!-- Botón de contacto -->
+            <div class="header-contact">
+                <WhatsAppButton />
+            </div>
         </div>
     </div>
 </header>
@@ -99,6 +115,18 @@ const navigationLinks = [
 
     .header.is-compact .header-logo {
         width: 160px;
+    }
+
+    /* ---------- MENÚ PRINCIPAL ---------- */
+
+    .header-menu {
+        display: contents;
+    }
+
+    /* ---------- BOTÓN MENÚ MÓVIL ---------- */
+
+    .menu-toggle {
+        display: none;
     }
 
     /* ---------- NAVEGACIÓN ---------- */
@@ -174,41 +202,140 @@ const navigationLinks = [
         }
     }
 
-    /* ---------- RESPONSIVE PROVISIONAL ---------- */
+    /* ---------- RESPONSIVE ---------- */
 
     @media (max-width: 1000px) {
+        /* Header */
+
         .header,
         .header.is-compact {
             height: auto;
-            padding-block: 16px;
             margin-bottom: 0;
         }
 
         .header-content {
-            grid-template-columns: 1fr;
-            justify-items: center;
-            gap: 20px;
+            grid-template-columns: 1fr auto;
+            min-height: var(--header-height-mobile);
+            height: auto;
+            gap: 0;
         }
+
+        /* Logo */
 
         .header-logo,
         .header.is-compact .header-logo {
-            justify-self: center;
-            width: 160px;
+            width: 150px;
         }
+
+        /* Botón hamburguesa */
+
+        .menu-toggle:not([hidden]) {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+
+            width: 44px;
+            height: 44px;
+
+            padding: 0;
+            border: none;
+            background-color: transparent;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 2px;
+
+            background-color: var(--color-white);
+            border-radius: var(--radius-small);
+
+            transition:
+                transform var(--transition-normal),
+                opacity var(--transition-normal);
+        }
+
+        /* Transformación del botón hamburguesa en una X */
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .menu-toggle:focus-visible {
+            outline-color: var(--color-accent);
+        }
+
+        /* Menú desplegable */
+
+        .header-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+
+            grid-column: 1 / -1;
+
+            padding: 24px 20px 36px;
+
+            background-color: var(--color-dark);
+            border-top: 1px solid rgb(255 255 255 / 10%);
+        }
+
+        .menu-toggle:not([hidden]) + .header-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+
+            width: 100%;
+            max-height: calc(100dvh - var(--header-height-mobile));
+            overflow-y: auto;
+
+            box-shadow: 0 12px 20px rgb(0 0 0 / 20%);
+
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+
+            transition:
+                opacity var(--transition-normal),
+                transform var(--transition-normal),
+                visibility var(--transition-normal);
+        }
+
+        /* Menú cerrado */
+
+        .menu-toggle:not([hidden])[aria-expanded="false"] + .header-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px);
+            pointer-events: none;
+        }
+
+        /* Navegación */
 
         .nav-list {
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px 24px;
+            flex-direction: column;
+            gap: 16px;
         }
 
-        .header-contact {
-            justify-self: center;
+        .nav-link {
+            font-size: 1.125rem;
         }
     }
 </style>
 
 <script>
+    import { set } from "astro:schema";
+
     const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
 
     /**
@@ -256,4 +383,91 @@ const navigationLinks = [
     window.addEventListener("scroll", updateHeaderSize, {
         passive: true,
     });
+
+    /* -------------- MENU MOVIL -------------- */
+
+    const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+    const headerMenu = document.querySelector<HTMLElement>("#header-menu");
+
+    if (menuToggle && headerMenu) {
+        /**
+         * Determina si el menu movil está abierto
+         */
+        const isMenuOpen = (): boolean => {
+            return menuToggle.getAttribute("aria-expanded") === "true";
+        };
+
+        /**
+         * Actualiza el estado del menú y su descripción accesible
+         */
+        const setMenuOpen = (isOpen: boolean): void => {
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+            );
+        };
+
+        /**
+         * Alterna la apertura y el cierre del menú
+         */
+        menuToggle.addEventListener("click", () => {
+            setMenuOpen(!isMenuOpen());
+        });
+
+        /**
+         * Cierra el menú al seleccionar un enlace
+         */
+        headerMenu.querySelectorAll("a").forEach((link) => {
+            // querySelectorAll obtiene todos los enlaces que están dentro del menu
+            link.addEventListener("click", () => {
+                if (isMenuOpen()) {
+                    setMenuOpen(false);
+                }
+            });
+        });
+
+        /**
+         * Cierra el menú cuando el usuario interactúa con un elemento externo.
+         */
+        const closeIfOutside = (event: Event): void => {
+            const target = event.target;
+
+            if (!isMenuOpen() || !(target instanceof Node)) {
+                return;
+            }
+
+            const clickedButton = menuToggle.contains(target);
+            const clickedMenu = headerMenu.contains(target);
+
+            if (!clickedButton && !clickedMenu) {
+                setMenuOpen(false);
+            }
+        };
+
+        document.addEventListener("click", closeIfOutside);
+        document.addEventListener("focusin", closeIfOutside);
+
+        /**
+         * Permite cerrar el menú apretando ESC
+         */
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && isMenuOpen()) {
+                setMenuOpen(false);
+                menuToggle.focus({ preventScroll: true });
+            }
+        });
+
+        /**
+         * Detecta cambios entre la vista movil y escritorio
+         */
+        const mobileViewPort = window.matchMedia("(max-width: 1000px");
+
+        mobileViewPort.addEventListener("change", () => {
+            setMenuOpen(false);
+        });
+
+        menuToggle.hidden = false;
+    }
 </script>
