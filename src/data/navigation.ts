@@ -1,6 +1,6 @@
 /**
  * Enlaces principales de navegación del sitio web.
- * Compartidor entre el header y el footer.
+ * Compartidos entre el header y el footer.
  */
 
 export const navigationLinks = [
