@@ -11,9 +11,10 @@ import logoLight from "../assets/images/brand/logo-light.png";
 interface Props {
     variant?: "default" | "light";
     width?: number;
+    loading?: "eager" | "lazy";
 }
 
-const { variant = "default", width = 220 } = Astro.props;
+const { variant = "default", width = 220, loading = "lazy" } = Astro.props;
 
 const selectedLogo = variant === "light" ? logoLight : logo;
 ---
@@ -24,5 +25,5 @@ const selectedLogo = variant === "light" ? logoLight : logo;
     width={width}
     densities={[1, 2]}
     format="png"
-    loading="eager"
+    loading={loading}
 />

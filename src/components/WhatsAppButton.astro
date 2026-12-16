@@ -1,6 +1,7 @@
 ---
 import WhatsAppIcon from "../assets/icons/whatsapp.svg";
 import { company } from "../data/company";
+import { generateWhatsAppUrl } from "../utils/whatsapp";
 
 /**
  * Propiedades del botón de contacto por whatsapp
@@ -20,7 +21,7 @@ const {
 /**
  * Genera el enlace de WhatsApp con el mensaje codificado.
  */
-const whatsappUrl = `https://wa.me/${company.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+const whatsappUrl = generateWhatsAppUrl(company.contact.whatsapp, message);
 ---
 
 <a
@@ -28,7 +29,8 @@ const whatsappUrl = `https://wa.me/${company.contact.whatsapp}?text=${encodeURIC
     class:list={["whatsapp-button", variant]}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={`${label} por WhatsApp (abre en otra pestaña)`}
+    aria-label={`${label} por WhatsApp`}
+    aria-describedby="new-tab-description"
 >
     <WhatsAppIcon width={24} height={24} fill="currentColor" aria-hidden="true" />
 

@@ -31,12 +31,20 @@ const { title, description } = Astro.props;
     </head>
 
     <body id="inicio">
+        <a href="#contenido" class="skip-link">
+            Saltar al contenido principal
+        </a>
+
         <Header />
 
-        <main>
+        <main id="contenido" tabindex="-1">
             <slot />
         </main>
 
         <Footer />
+
+        <span id="new-tab-description" hidden>
+            Se abre en una nueva pestaña.
+        </span>
     </body>
 </html>

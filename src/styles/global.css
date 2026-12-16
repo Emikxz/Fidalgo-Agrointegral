@@ -147,6 +147,37 @@ h3 {
     outline-offset: 4px;
 }
 
+/* ---------- SKIP LINK ---------- */
+
+.skip-link {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1100;
+
+    padding: 12px 20px;
+
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+
+    font-weight: 700;
+    text-decoration: none;
+
+    border-radius: var(--radius-small);
+
+    transform: translateY(calc(-100% - 32px));
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+#contenido:focus-visible {
+    outline-offset: -3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
