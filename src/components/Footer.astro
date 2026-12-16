@@ -7,6 +7,7 @@ import WhatsAppIcon from "../assets/icons/whatsapp.svg";
 import EmailIcon from "../assets/icons/envelope.svg";
 import InstagramIcon from "../assets/icons/instagram.svg";
 import ArrowUpIcon from "../assets/icons/arrow-up.svg";
+import { generateWhatsAppUrl } from "../utils/whatsapp";
 
 /**
  * Propiedades compartidas por los iconos del Footer.
@@ -27,7 +28,7 @@ const currentYear = new Date().getFullYear();
 /**
  * Enlace directo a WhatsApp
  */
-const whatsappUrl = `https://wa.me/${company.contact.whatsapp}`;
+const whatsappUrl = generateWhatsAppUrl(company.contact.whatsapp);
 
 /**
  * Número de WhatsApp con formato legible.
@@ -61,7 +62,7 @@ const instagramUsername = new URL(company.socialMedia.instagram).pathname.split(
             </div>
 
             <!-- NAVEGACION -->
-            <nav class="footer-nav" aria-label="Navegación del pie de página">
+            <nav class="footer-nav" aria-label="Principal">
                 <h2 class="footer-title">Navegación</h2>
 
                 <ul class="footer-links">
@@ -85,6 +86,7 @@ const instagramUsername = new URL(company.socialMedia.instagram).pathname.split(
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`WhatsApp: ${formattedWhatsapp}`}
+                                aria-describedby="new-tab-description"
                             >
                                 <WhatsAppIcon {...iconProps} />
                                 {formattedWhatsapp}
@@ -104,6 +106,7 @@ const instagramUsername = new URL(company.socialMedia.instagram).pathname.split(
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Instagram: @${instagramUsername}`}
+                                aria-describedby="new-tab-description"
                             >
                                 <InstagramIcon {...iconProps} />@{instagramUsername}
                             </a>
@@ -333,10 +336,6 @@ const instagramUsername = new URL(company.socialMedia.instagram).pathname.split(
 
         /* Contacto */
 
-        .footer-contact {
-            grid-row: 2;
-        }
-
         .footer-contact .footer-links {
             gap: 0;
         }
@@ -382,3 +381,4 @@ const instagramUsername = new URL(company.socialMedia.instagram).pathname.split(
         }
     }
 </style>
+<script src="../scripts/footer.ts"></script>

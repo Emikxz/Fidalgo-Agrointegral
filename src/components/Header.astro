@@ -2,13 +2,14 @@
 import Logo from "./Logo.astro";
 import WhatsAppButton from "./WhatsAppButton.astro";
 import { navigationLinks } from "../data/navigation";
+import { company } from "../data/company";
 ---
 
 <header class="header">
     <div class="container header-content">
         <!-- Logo corporativo -->
-        <a href="/" class="header-logo" aria-label="Fidalgo Agrointegral - Inicio">
-            <Logo variant="light" width={200} />
+        <a href="/" class="header-logo" aria-label={`${company.name} - Inicio`}>
+            <Logo variant="light" width={200} loading="eager" />
         </a>
 
         <!-- Botón del menú móvil -->
@@ -27,7 +28,7 @@ import { navigationLinks } from "../data/navigation";
 
         <div class="header-menu" id="header-menu">
             <!-- Navegación principal -->
-            <nav class="header-nav" aria-label="Navegación principal">
+            <nav class="header-nav" aria-label="Principal">
                 <ul class="nav-list">
                     {navigationLinks.map((link) => (
                         <li>
@@ -323,139 +324,4 @@ import { navigationLinks } from "../data/navigation";
     }
 </style>
 
-<script>
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
-
-    /**
-     * Actualiza el enlace activo según la sección indicada en la URL
-     */
-    function updateActiveLink(): void {
-        const currentHash = window.location.hash || "#inicio";
-
-        navLinks.forEach((link) => {
-            const isActive = window.location.pathname === "/" && link.hash === currentHash;
-
-            if (isActive) {
-                link.setAttribute("aria-current", "location");
-            } else {
-                link.removeAttribute("aria-current");
-            }
-        });
-    }
-
-    updateActiveLink();
-
-    window.addEventListener("hashchange", updateActiveLink);
-
-    /* ---------- HEADER DINÁMICO ---------- */
-
-    const header = document.querySelector<HTMLElement>(".header");
-
-    const SCROLL_THRESHOLD = 50;
-
-    /**
-     * Reduce el tamaño del Header cuando el usuario
-     * se desplaza hacia abajo y recupera su tamaño
-     * original al regresar al inicio.
-     */
-    function updateHeaderSize(): void {
-        if (!header) return;
-
-        const isScrolled = window.scrollY > SCROLL_THRESHOLD;
-
-        header.classList.toggle("is-compact", isScrolled);
-    }
-
-    updateHeaderSize();
-
-    window.addEventListener("scroll", updateHeaderSize, {
-        passive: true,
-    });
-
-    /* -------------- MENU MOVIL -------------- */
-
-    const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-    const headerMenu = document.querySelector<HTMLElement>("#header-menu");
-
-    if (menuToggle && headerMenu) {
-        /**
-         * Determina si el menu movil está abierto
-         */
-        const isMenuOpen = (): boolean => {
-            return menuToggle.getAttribute("aria-expanded") === "true";
-        };
-
-        /**
-         * Actualiza el estado del menú y su descripción accesible
-         */
-        const setMenuOpen = (isOpen: boolean): void => {
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
-            );
-        };
-
-        /**
-         * Alterna la apertura y el cierre del menú
-         */
-        menuToggle.addEventListener("click", () => {
-            setMenuOpen(!isMenuOpen());
-        });
-
-        /**
-         * Cierra el menú al seleccionar un enlace
-         */
-        headerMenu.querySelectorAll("a").forEach((link) => {
-            // querySelectorAll obtiene todos los enlaces que están dentro del menu
-            link.addEventListener("click", () => {
-                if (isMenuOpen()) {
-                    setMenuOpen(false);
-                }
-            });
-        });
-
-        /**
-         * Cierra el menú cuando el usuario interactúa con un elemento externo.
-         */
-        const closeIfOutside = (event: Event): void => {
-            const target = event.target;
-
-            if (!isMenuOpen() || !(target instanceof Node)) {
-                return;
-            }
-
-            const clickedButton = menuToggle.contains(target);
-            const clickedMenu = headerMenu.contains(target);
-
-            if (!clickedButton && !clickedMenu) {
-                setMenuOpen(false);
-            }
-        };
-
-        document.addEventListener("click", closeIfOutside);
-        document.addEventListener("focusin", closeIfOutside);
-
-        /**
-         * Permite cerrar el menú apretando ESC
-         */
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && isMenuOpen()) {
-                setMenuOpen(false);
-                menuToggle.focus({ preventScroll: true });
-            }
-        });
-
-        /**
-         * Detecta cambios entre la vista movil y escritorio
-         */
-        const mobileViewPort = window.matchMedia("(max-width: 1000px)");
-
-        mobileViewPort.addEventListener("change", () => {
-            setMenuOpen(false);
-        });
-
-        menuToggle.hidden = false;
-    }
-</script>
+<script src="../scripts/header.ts"></script>
