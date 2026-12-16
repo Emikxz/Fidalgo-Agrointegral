@@ -1,22 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { company } from "../data/company";
+import Hero from "../components/Hero.astro";
 ---
 
 <BaseLayout
     title="Servicios con drones agrícolas"
     description={`Servicios de pulverización, siembra, aplicación selectiva y mapeo con drones agrícolas en ${company.location.city}, ${company.location.province}.`}
 >
+    <Hero />
+
     <div class="container">
-        <section>
-            <h1>{company.name}</h1>
-
-            <p>
-                Servicios con drones agrícolas en {company.location.city},{" "}
-                {company.location.province}.
-            </p>
-        </section>
-
         <section id="servicios">
             <h2>Servicios</h2>
         </section>
