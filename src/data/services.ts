@@ -37,7 +37,7 @@ export const services = [
 
 /**
  * Identificadores válidos de los servicios disponibles.
- * Se generan automáticamente a aprtir del catálogo.
+ * Se generan automáticamente a partir del catálogo.
  */
 export type ServiceSlug = (typeof services)[number]["slug"];
 
