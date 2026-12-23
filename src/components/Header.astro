@@ -3,9 +3,14 @@ import Logo from "./Logo.astro";
 import WhatsAppButton from "./WhatsAppButton.astro";
 import { navigationLinks } from "../data/navigation";
 import { company } from "../data/company";
+
+/**
+ * Determina si estamos en la página principal
+ */
+const isHome = Astro.url.pathname === "/";
 ---
 
-<header class="header">
+<header class:list={["header", { "header-overlay": isHome }]}>
     <div class="container header-content">
         <!-- Logo corporativo -->
         <a href="/" class="header-logo" aria-label={`${company.name} - Inicio`}>
@@ -187,7 +192,17 @@ import { company } from "../data/company";
         justify-self: end;
     }
 
+    /* ---------- ESCRITORIO ---------- */
+
     @media (width > 1000px) {
+        /* Header transparente sobre el Hero */
+
+        .header.header-overlay:not(.is-compact) {
+            background-color: transparent;
+        }
+
+        /* Botón de contacto reducido */
+
         .header.is-compact .header-contact {
             --whatsapp-padding: 10px 18px;
         }
