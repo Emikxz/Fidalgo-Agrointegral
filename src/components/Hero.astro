@@ -14,7 +14,7 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
         formats={["avif", "webp"]}
         fallbackFormat="jpg"
         widths={[480, 768, 1024, 1280, heroDrone.width]}
-        sizes="100vw"
+        sizes="(max-width: 520px) 178vw, (max-width: 925px) 925px, 100vw"
         priority
         class="hero-image"
     />
@@ -79,7 +79,12 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
                 rgb(21 34 50 / 53%) 70%,
                 transparent 100%
             ),
-            linear-gradient(to bottom, rgb(21 34 50 / 55%) 0%, transparent 30%),
+            linear-gradient(
+                to bottom,
+                rgb(21 34 50 / 95%) 0%,
+                rgb(21 34 50 / 70%) 10%,
+                transparent 27%
+            ),
             linear-gradient(to top, rgb(21 34 50 / 65%) 0%, transparent 30%);
 
         pointer-events: none;
@@ -116,5 +121,91 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
     .hero h1 span {
         display: block;
         color: var(--color-accent);
+    }
+
+    /* ---------- INTEGRACIÓN CON EL HEADER ---------- */
+
+    @media (width > 1000px) {
+        .hero {
+            margin-top: calc(-1 * var(--header-height));
+
+            min-height: clamp(520px, 100svh, 56.25vw);
+        }
+
+        .hero-content {
+            padding-top: calc(var(--header-height) + clamp(24px, 6svh, 72px));
+        }
+    }
+
+    /* ---------- ESCRITORIOS PEQUEÑOS ---------- */
+
+    @media (1000px < width < 1280px) {
+        .hero > :global(picture) {
+            transform: translateY(clamp(0px, calc(128px - 10vw), 28px));
+
+            mask-image: linear-gradient(to bottom, transparent 0%, black 12%);
+        }
+    }
+
+    /* ---------- CELULARES ---------- */
+
+    @media (width < 768px) {
+        .hero {
+            --hero-photo-height: min(100vw, 520px);
+
+            min-height: var(--hero-photo-height);
+        }
+
+        /* Imagen de fondo */
+
+        .hero > :global(picture) {
+            inset: 0 0 auto;
+            height: var(--hero-photo-height);
+        }
+
+        .hero :global(.hero-image) {
+            object-position: 100% center;
+        }
+
+        /* Degradado para mejorar la legibilidad */
+
+        .hero::before {
+            height: var(--hero-photo-height);
+
+            background: linear-gradient(
+                to bottom,
+                rgb(21 34 50 / 85%) 0%,
+                transparent 18%,
+                transparent 45%,
+                rgb(21 34 50 / 85%) 75%,
+                var(--color-dark) 100%
+            );
+        }
+
+        /* Contenido principal */
+
+        .hero-content {
+            padding-top: calc(var(--hero-photo-height) * 0.72);
+            padding-bottom: 48px;
+
+            text-align: center;
+        }
+
+        /* Ubicación */
+
+        .hero-location {
+            justify-content: center;
+            margin-bottom: 12px;
+            gap: 8px;
+
+            font-size: 1rem;
+        }
+
+        /* Título */
+
+        .hero h1 {
+            font-size: clamp(2rem, 9vw, 3rem);
+            line-height: 1.1;
+        }
     }
 </style>
