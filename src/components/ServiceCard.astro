@@ -1,0 +1,195 @@
+---
+import { Picture } from "astro:assets";
+import type { services } from "../data/services";
+import { serviceImages } from "../data/serviceImages";
+import { getServicePath } from "../utils/services";
+
+import ArrowIcon from "../assets/icons/arrow-up.svg";
+
+/**
+ * Propiedades de la tarjeta de servicio.
+ */
+interface Props {
+    service: (typeof services)[number];
+}
+
+const { service } = Astro.props;
+
+const serviceImage = serviceImages[service.slug];
+const servicePath = getServicePath(service.slug);
+---
+
+<a href={servicePath} class="service-card">
+    <!-- IMAGEN DEL SERVICIO -->
+    <Picture
+        src={serviceImage}
+        alt=""
+        formats={["avif", "webp"]}
+        fallbackFormat="jpg"
+        widths={[240, 360, 480, 720, 960]}
+        sizes="(width < 768px) 45vw, (max-width: 1600px) 22.5vw, 345px"
+        loading="lazy"
+        class="service-card-image"
+    />
+
+    <!-- CONTENIDO DE LA TARJETA -->
+    <div class="service-card-content">
+        <h3>{service.name}</h3>
+
+        <ArrowIcon
+            class="service-card-arrow"
+            width={28}
+            height={28}
+            fill="currentColor"
+            aria-hidden="true"
+        />
+    </div>
+</a>
+
+<style>
+    /* ---------- TARJETA DE SERVICIO ---------- */
+
+    .service-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+
+        display: flex;
+        align-items: flex-end;
+
+        width: 100%;
+        aspect-ratio: 1.56;
+        min-height: 144px;
+
+        border-radius: var(--radius-medium);
+
+        background-color: var(--color-dark);
+        color: var(--color-white);
+
+        text-decoration: none;
+    }
+
+    /* ---------- IMAGEN ---------- */
+
+    .service-card :global(picture) {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+    }
+
+    .service-card :global(.service-card-image) {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: center 70%;
+
+        transition: transform var(--transition-normal);
+    }
+
+    /* ---------- DEGRADADO Y BORDE ---------- */
+
+    .service-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        border: 1px solid rgb(255 255 255 / 50%);
+        border-radius: inherit;
+
+        background: linear-gradient(
+            to top,
+            rgb(6 20 30 / 98%) 0%,
+            rgb(6 20 30 / 78%) 22%,
+            rgb(6 20 30 / 35%) 45%,
+            transparent 70%
+        );
+
+        transition: border-color var(--transition-normal);
+
+        pointer-events: none;
+    }
+
+    /* ---------- CONTENIDO ---------- */
+
+    .service-card-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+
+        width: 100%;
+        padding: clamp(9px, 1.2vw, 20px);
+    }
+
+    /* ---------- TÍTULO ---------- */
+
+    .service-card h3 {
+        font-size: clamp(1rem, 1.5vw, 1.625rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* ---------- FLECHA ---------- */
+
+    .service-card :global(.service-card-arrow) {
+        width: clamp(18px, 1.8vw, 28px);
+        height: auto;
+        flex-shrink: 0;
+
+        transform: rotate(45deg);
+
+        transition:
+            color var(--transition-normal),
+            transform var(--transition-normal);
+    }
+
+    /* ---------- INTERACCIONES ---------- */
+
+    .service-card:hover::before,
+    .service-card:focus-visible::before {
+        border-color: var(--color-accent);
+    }
+
+    .service-card:hover :global(.service-card-image),
+    .service-card:focus-visible :global(.service-card-image) {
+        transform: scale(1.06);
+    }
+
+    .service-card:hover :global(.service-card-arrow),
+    .service-card:focus-visible :global(.service-card-arrow) {
+        color: var(--color-accent);
+        transform: translate(2px, -2px) rotate(45deg);
+    }
+
+    /* ---------- ACCESIBILIDAD ---------- */
+
+    .service-card:focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .service-card:hover :global(.service-card-image),
+        .service-card:focus-visible :global(.service-card-image) {
+            transform: none;
+        }
+
+        .service-card:hover :global(.service-card-arrow),
+        .service-card:focus-visible :global(.service-card-arrow) {
+            transform: rotate(45deg);
+        }
+    }
+
+    /* ---------- CELULARES PEQUEÑOS ---------- */
+
+    @media (width < 480px) {
+        .service-card h3 {
+            font-size: clamp(0.875rem, 4.2vw, 1rem);
+        }
+    }
+</style>

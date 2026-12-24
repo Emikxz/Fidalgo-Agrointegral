@@ -1,6 +1,9 @@
 ---
 import { Picture } from "astro:assets";
 import { company } from "../data/company";
+import { services } from "../data/services";
+
+import ServiceCard from "./ServiceCard.astro";
 
 import heroDrone from "../assets/images/hero/hero-drone.png";
 import LocationIcon from "../assets/icons/geo-alt.svg";
@@ -31,6 +34,19 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
             <span>drones agrícolas</span>
         </h1>
     </div>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="container hero-services" aria-labelledby="services-title">
+        <h2 id="services-title" class="visually-hidden">
+            Servicios
+        </h2>
+
+        <div class="services-grid">
+            {services.map((service) => (
+                <ServiceCard service={service} />
+            ))}
+        </div>
+    </section>
 </section>
 
 <style>
@@ -40,6 +56,9 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
         position: relative;
         isolation: isolate;
         overflow: hidden;
+
+        display: flex;
+        flex-direction: column;
 
         min-height: clamp(520px, calc(100svh - var(--header-height)), 56.25vw);
 
@@ -121,6 +140,23 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
     .hero h1 span {
         display: block;
         color: var(--color-accent);
+    }
+
+    /* ---------- SERVICIOS ---------- */
+
+    .hero-services {
+        margin-top: auto;
+        padding-bottom: clamp(32px, 4vw, 64px);
+
+        scroll-margin-top: 16px;
+    }
+
+    /* ---------- CUADRÍCULA DE SERVICIOS ---------- */
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(12px, 1.25vw, 20px);
     }
 
     /* ---------- INTEGRACIÓN CON EL HEADER ---------- */
@@ -206,6 +242,12 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
         .hero h1 {
             font-size: clamp(2rem, 9vw, 3rem);
             line-height: 1.1;
+        }
+
+        /* Tarjetas de servicios */
+
+        .services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 </style>
