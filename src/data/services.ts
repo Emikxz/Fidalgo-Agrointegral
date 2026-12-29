@@ -18,7 +18,7 @@ export interface ServiceDetails {
     process: readonly string[]; // ¿Cómo se realiza?
     equipment: readonly string[]; // ¿Qué equipos se utilizan?
     results: readonly string[]; // ¿Qué resultados se pueden obtener?
-    imageAlt: string; // Descripción accesible de la imágen
+    imageAlt: string; // Descripción accesible de la imagen
 }
 
 /**
