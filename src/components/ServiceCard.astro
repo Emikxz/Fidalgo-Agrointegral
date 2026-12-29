@@ -27,7 +27,7 @@ const servicePath = getServicePath(service.slug);
         formats={["avif", "webp"]}
         fallbackFormat="jpg"
         widths={[240, 360, 480, 720, 960]}
-        sizes="(width < 768px) 45vw, (max-width: 1600px) 22.5vw, 345px"
+        sizes="(width < 768px) 45vw, (width < 900px) and (orientation: portrait) 45vw, (max-width: 1600px) 22.5vw, 345px"
         loading="lazy"
         class="service-card-image"
     />
@@ -182,6 +182,22 @@ const servicePath = getServicePath(service.slug);
         .service-card:hover :global(.service-card-arrow),
         .service-card:focus-visible :global(.service-card-arrow) {
             transform: rotate(45deg);
+        }
+    }
+
+    /* ---------- TARJETAS EN DOS COLUMNAS ---------- */
+
+    @media (480px <= width < 768px), (768px <= width < 900px) and (orientation: portrait) {
+        .service-card-content {
+            padding: clamp(12px, 2vw, 18px);
+        }
+
+        .service-card h3 {
+            font-size: clamp(1rem, 2.5vw, 1.375rem);
+        }
+
+        .service-card :global(.service-card-arrow) {
+            width: clamp(20px, 3vw, 26px);
         }
     }
 
