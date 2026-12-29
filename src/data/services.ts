@@ -8,7 +8,22 @@ export interface Service {
 }
 
 /**
+ * Información detallada de cada servicio agrícola
+ * utilizada en su página individual.
+ */
+export interface ServiceDetails {
+    longDescription: string; // ¿En qué consiste el servicio?
+    benefits: readonly string[]; // ¿Qué ventajas ofrece?
+    applications: readonly string[]; // ¿En qué situaciones se utiliza?
+    process: readonly string[]; // ¿Cómo se realiza?
+    equipment: readonly string[]; // ¿Qué equipos se utilizan?
+    results: readonly string[]; // ¿Qué resultados se pueden obtener?
+    imageAlt: string; // Descripción accesible de la imágen
+}
+
+/**
  * Servicios agrícolas ofrecidos por Fidalgo Agrointegral.
+ * Información básica.
  */
 export const services = [
     {
