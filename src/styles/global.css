@@ -21,7 +21,7 @@
     --container-padding: clamp(20px, 5vw, 80px);
 
     --header-height: 117px;
-    --header-height-compact: 80px;
+    --header-height-compact: 90px;
     --header-height-mobile: 76px;
 
     /* Bordes */
