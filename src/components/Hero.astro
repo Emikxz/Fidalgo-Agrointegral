@@ -250,4 +250,73 @@ import LocationIcon from "../assets/icons/geo-alt.svg";
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
+
+    /* ---------- CELULARES EN HORIZONTAL ---------- */
+
+    @media (520px <= width < 768px) and (orientation: landscape) {
+        .hero {
+            --hero-photo-height: 56.25vw;
+        }
+
+        /* Degradado para mejorar la legibilidad */
+
+        .hero::before {
+            background:
+                linear-gradient(
+                    to right,
+                    rgb(21 34 50 / 85%) 0%,
+                    rgb(21 34 50 / 55%) 46%,
+                    transparent 70%
+                ),
+                linear-gradient(to top, var(--color-dark), transparent 35%);
+        }
+
+        /* Contenido principal */
+
+        .hero-content {
+            min-height: var(--hero-photo-height);
+            padding-block: 8vw 24px;
+
+            text-align: left;
+        }
+
+        /* Ubicación */
+
+        .hero-location {
+            justify-content: flex-start;
+        }
+
+        /* Título */
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+        }
+    }
+
+    /* ---------- TABLETS EN VERTICAL ---------- */
+
+    @media (768px <= width < 900px) and (orientation: portrait) {
+        /* Imagen de fondo */
+
+        .hero > :global(picture),
+        .hero::before {
+            height: 520px;
+        }
+
+        .hero > :global(picture) {
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        /* Contenido principal */
+
+        .hero-content {
+            min-height: 360px;
+        }
+
+        /* Tarjetas de servicios */
+
+        .services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
 </style>
