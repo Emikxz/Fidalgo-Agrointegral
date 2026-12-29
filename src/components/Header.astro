@@ -14,7 +14,13 @@ const isHome = Astro.url.pathname === "/";
     <div class="container header-content">
         <!-- Logo corporativo -->
         <a href="/" class="header-logo" aria-label={`${company.name} - Inicio`}>
-            <Logo variant="light" width={200} loading="eager" />
+            <Logo
+                variant="light"
+                width={200}
+                widths={[150, 160, 200, 320, 400]}
+                sizes="(max-width: 1000px) 150px, 200px"
+                loading="eager"
+            />
         </a>
 
         <!-- Botón del menú móvil -->
@@ -98,19 +104,11 @@ const isHome = Astro.url.pathname === "/";
 
         width: 200px;
 
-        transition:
-            width var(--transition-normal),
-            opacity var(--transition-normal);
+        transition: opacity var(--transition-normal);
     }
 
     .header-logo:hover {
         opacity: 0.85;
-    }
-
-    /* Logo reducido al hacer scroll */
-
-    .header.is-compact .header-logo {
-        width: 160px;
     }
 
     /* ---------- MENÚ PRINCIPAL ---------- */
@@ -228,8 +226,7 @@ const isHome = Astro.url.pathname === "/";
 
         /* Logo */
 
-        .header-logo,
-        .header.is-compact .header-logo {
+        .header-logo {
             width: 150px;
         }
 
