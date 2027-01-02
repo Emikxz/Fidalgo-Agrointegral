@@ -1,0 +1,591 @@
+---
+import WhatsAppButton from "./WhatsAppButton.astro";
+
+import { services } from "../data/services";
+import { getServicePath, getServiceWhatsAppMessage } from "../utils/services";
+import { Image, Picture } from "astro:assets";
+import { serviceHeroImages, serviceImages } from "../data/serviceImages";
+
+/**
+ * Propiedades de la portada de un servicio.
+ */
+interface Props {
+    service: (typeof services)[number];
+    serviceIndex: number;
+    nextService: (typeof services)[number];
+}
+
+const { service, serviceIndex, nextService } = Astro.props;
+
+/**
+ * Formatea el contador utilizando dos dígitos.
+ */
+const currentNumber = String(serviceIndex + 1).padStart(2, "0");
+const totalServices = String(services.length).padStart(2, "0");
+
+/**
+ * Porcentaje de avance dentro del catálogo de servicios.
+ */
+const serviceProgress = ((serviceIndex + 1) / services.length) * 100;
+---
+
+<section class="service-hero" aria-labelledby="service-title">
+    <!-- IMAGEN DE FONDO -->
+    <Picture
+        src={serviceHeroImages[service.slug]}
+        alt=""
+        formats={["avif", "webp"]}
+        fallbackFormat="jpg"
+        widths={[480, 768, 1024, 1280, serviceHeroImages[service.slug].width]}
+        sizes="100vw"
+        quality={90}
+        priority
+        class="service-hero-image"
+    />
+
+    <div class="container service-hero-content">
+        <!--VOLVER A SERVICIOS -->
+        <a href="/#servicios" class="service-back">
+            ← Servicios
+        </a>
+
+        <!-- INFORMACIÓN PRINCIPAL -->
+        <div class="service-intro">
+            <h1 id="service-title">
+                {service.name}
+                <span>con drones</span>
+            </h1>
+
+            <p>{service.heroDescription}</p>
+
+            <WhatsAppButton
+                label="Consultar por WhatsApp"
+                message={getServiceWhatsAppMessage(service)}
+            />
+        </div>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <div class="service-navigation">
+            <!-- PROGRESO DE SERVICIOS -->
+            <div class="service-counter">
+                <span>{currentNumber}</span>
+
+                <span class="visually-hidden">de</span>
+
+                <div class="service-progress" aria-hidden="true">
+                    <div class="service-progress-fill" style={`width: ${serviceProgress}%`}></div>
+                </div>
+
+                <span>{totalServices}</span>
+            </div>
+
+            <!-- SIGUIENTE SERVICIO -->
+            <a href={getServicePath(nextService.slug)} class="service-next">
+                <Image
+                    src={serviceImages[nextService.slug]}
+                    alt=""
+                    width={100}
+                    height={76}
+                    densities={[1, 2]}
+                    format="webp"
+                    class="service-next-image"
+                />
+
+                <div class="service-next-info">
+                    <span>Siguiente servicio</span>
+                    <strong>{nextService.name}</strong>
+                </div>
+
+                <span class="service-next-arrow" aria-hidden="true">
+                    →
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ---------- HERO DEL SERVICIO ---------- */
+
+    .service-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        background-color: #061922;
+        color: var(--color-white);
+    }
+
+    /* ---------- IMAGEN DE FONDO ---------- */
+
+    .service-hero > :global(picture) {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+    }
+
+    .service-hero :global(.service-hero-image) {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: 80% 36%;
+    }
+
+    /* ---------- DEGRADADOS ---------- */
+
+    .service-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        background:
+            linear-gradient(
+                to right,
+                rgb(0 24 40 / 70%) 0%,
+                rgb(0 21 33 / 35%) 40%,
+                transparent 65%
+            ),
+            linear-gradient(to bottom, rgb(6 25 34 / 75%), transparent 22%),
+            linear-gradient(to top, #061922, transparent 35%);
+
+        pointer-events: none;
+    }
+
+    /* ---------- CONTENIDO PRINCIPAL ---------- */
+
+    .service-hero-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        gap: 40px;
+
+        min-height: clamp(520px, calc(100svh - var(--header-height)), 56.25vw);
+        padding-block: clamp(24px, 4svh, 56px);
+    }
+
+    /* ---------- VOLVER A SERVICIOS ---------- */
+
+    .service-back {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 10px;
+
+        color: var(--color-white);
+        font-size: clamp(1rem, 1vw, 1.25rem);
+        font-weight: 600;
+        text-decoration: none;
+
+        transition: color var(--transition-normal);
+    }
+
+    .service-back:hover {
+        color: var(--color-accent);
+    }
+
+    .service-back:focus-visible {
+        outline-color: var(--color-accent);
+        outline-offset: 6px;
+        border-radius: var(--radius-small);
+    }
+    /* ---------- INTRODUCCIÓN ---------- */
+
+    .service-intro {
+        max-width: 48%;
+    }
+
+    .service-intro h1 {
+        font-size: clamp(2rem, 5vw, 6rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.05em;
+    }
+
+    .service-intro h1 span {
+        display: block;
+        color: var(--color-accent);
+    }
+
+    .service-intro p {
+        max-width: 36ch;
+        margin-block: 24px 36px;
+
+        font-size: clamp(1.125rem, 1.4vw, 1.6875rem);
+        line-height: 1.5;
+        text-wrap: balance;
+    }
+
+    /* ---------- BOTÓN DE CONSULTA ---------- */
+
+    .service-intro :global(.whatsapp-button) {
+        --whatsapp-padding: 17px 30px;
+
+        font-size: clamp(1rem, 1.1vw, 1.25rem);
+    }
+    /* ---------- NAVEGACIÓN ENTRE SERVICIOS ---------- */
+
+    .service-navigation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+
+        padding-top: 32px;
+        border-top: 1px solid rgb(255 255 255 / 35%);
+    }
+
+    /* ---------- CONTADOR DE SERVICIOS ---------- */
+
+    .service-counter {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+
+        font-size: clamp(1rem, 1.3vw, 1.5rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .service-counter span:first-child {
+        color: var(--color-accent);
+    }
+
+    .service-counter span:last-child {
+        color: #c3d1d6;
+    }
+
+    /* ---------- BARRA DE PROGRESO ---------- */
+
+    .service-progress {
+        width: clamp(100px, 9vw, 175px);
+        height: 3px;
+
+        background-color: rgb(255 255 255 / 30%);
+        border-radius: 10px;
+
+        overflow: hidden;
+    }
+
+    .service-progress-fill {
+        height: 100%;
+
+        background-color: var(--color-accent);
+        border-radius: inherit;
+    }
+
+    /* ---------- SIGUIENTE SERVICIO ---------- */
+
+    .service-next {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 1.3vw, 24px);
+
+        color: var(--color-white);
+        text-decoration: none;
+    }
+
+    /* Miniatura */
+
+    .service-next :global(.service-next-image) {
+        width: clamp(80px, 5.2vw, 100px);
+        height: auto;
+        aspect-ratio: 100 / 76;
+
+        object-fit: cover;
+        border-radius: var(--radius-medium);
+
+        transition: transform var(--transition-normal);
+    }
+
+    /* Información */
+
+    .service-next-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .service-next-info span {
+        font-size: clamp(0.875rem, 0.95vw, 1.125rem);
+        color: #c3d1d6;
+    }
+
+    .service-next-info strong {
+        font-size: clamp(1.25rem, 1.5vw, 1.875rem);
+        line-height: 1.2;
+
+        transition: color var(--transition-normal);
+    }
+
+    /* Flecha */
+
+    .service-next-arrow {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+
+        width: clamp(48px, 3.2vw, 60px);
+        aspect-ratio: 1;
+
+        border: 1px solid rgb(255 255 255 / 60%);
+        border-radius: 50%;
+
+        font-size: 1.75rem;
+        line-height: 1;
+
+        transition:
+            background-color var(--transition-normal),
+            border-color var(--transition-normal),
+            color var(--transition-normal);
+    }
+
+    /* Interacciones */
+
+    .service-next:hover :global(.service-next-image) {
+        transform: scale(1.05);
+    }
+
+    .service-next:hover strong {
+        color: var(--color-accent);
+    }
+
+    .service-next:hover .service-next-arrow {
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+        color: var(--color-dark);
+    }
+
+    .service-next:focus-visible {
+        outline-color: var(--color-accent);
+        outline-offset: 6px;
+        border-radius: var(--radius-medium);
+    }
+
+    /* ---------- ESCRITORIO ---------- */
+
+    @media (width > 1000px) {
+        .service-hero {
+            margin-top: calc(-1 * var(--header-height));
+            padding-top: var(--header-height);
+        }
+    }
+
+    /* ---------- TABLET ---------- */
+
+    @media (768px <= width <= 950px) {
+        .service-hero > :global(picture) {
+            max-height: 56.25vw;
+            mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+        }
+
+        .service-intro p {
+            max-width: 34vw;
+        }
+    }
+
+    /* ---------- MOBILE ---------- */
+
+    @media (width < 768px) {
+        .service-hero {
+            --hero-image-height: min(94vw, 460px);
+        }
+
+        .service-hero > :global(picture) {
+            height: var(--hero-image-height);
+
+            mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+        }
+
+        .service-hero :global(.service-hero-image) {
+            object-position: 93% center;
+        }
+
+        .service-hero::before {
+            height: var(--hero-image-height);
+
+            background: linear-gradient(to bottom, rgb(6 25 34 / 65%), transparent 25%);
+        }
+
+        .service-hero-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows:
+                calc(var(--hero-image-height) * 0.85)
+                auto
+                auto;
+
+            min-height: auto;
+            padding-block: 0 28px;
+            gap: 0;
+        }
+
+        .service-back {
+            place-self: start;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        .service-intro {
+            max-width: 100%;
+        }
+
+        .service-intro h1 {
+            font-size: clamp(2rem, 12.5vw, 4rem);
+            line-height: 1.05;
+        }
+
+        .service-intro p {
+            max-width: 36ch;
+            margin-block: 16px 24px;
+            font-size: 1.125rem;
+            line-height: 1.5;
+        }
+
+        .service-intro :global(.whatsapp-button) {
+            font-size: 1rem;
+        }
+
+        .service-navigation {
+            margin-top: 32px;
+            padding-top: 24px;
+            gap: 12px;
+        }
+
+        .service-counter {
+            flex-shrink: 0;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .service-progress {
+            width: clamp(32px, 12vw, 64px);
+        }
+
+        .service-next {
+            min-width: 0;
+            gap: 10px;
+        }
+
+        .service-next :global(.service-next-image) {
+            display: none;
+        }
+
+        .service-next-info {
+            min-width: 0;
+            gap: 2px;
+            text-align: right;
+        }
+
+        .service-next-info span {
+            font-size: 0.8125rem;
+        }
+
+        .service-next-info strong {
+            font-size: 1.125rem;
+            overflow-wrap: anywhere;
+        }
+
+        .service-next-arrow {
+            width: 44px;
+            font-size: 1.5rem;
+        }
+    }
+
+    /* ---------- SMALL MOBILE ---------- */
+
+    @media (width <= 360px) and (height <= 600px) {
+        .service-hero {
+            --hero-image-height: 84vw;
+        }
+    }
+
+    /* ---------- MOBILE LANDSCAPE ---------- */
+
+    @media (orientation: landscape) and (560px <= width <= 1000px) and (height <= 500px) {
+        .service-hero > :global(picture) {
+            height: 100%;
+            max-height: 56.25vw;
+
+            mask-image: linear-gradient(to bottom, black 60%, transparent 88%);
+        }
+
+        .service-hero :global(.service-hero-image) {
+            object-position: 80% 40%;
+        }
+
+        .service-hero::before {
+            height: 100%;
+
+            background: linear-gradient(
+                to right,
+                rgb(0 24 40 / 75%) 0%,
+                rgb(0 21 33 / 40%) 40%,
+                transparent 65%
+            );
+        }
+
+        .service-hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-height: calc(100svh - var(--header-height-mobile));
+            padding-block: 12px 20px;
+            gap: 12px;
+        }
+
+        .service-back {
+            margin-top: 0;
+            font-size: 0.9375rem;
+        }
+
+        .service-intro {
+            max-width: 50%;
+        }
+
+        .service-intro h1 {
+            font-size: clamp(1.875rem, 5vw, 2.75rem);
+            line-height: 1;
+        }
+
+        .service-intro p {
+            max-width: 38vw;
+            margin-block: 10px 14px;
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+
+        .service-intro :global(.whatsapp-button) {
+            --whatsapp-padding: 10px 18px;
+            padding: 10px 18px;
+            font-size: 0.9375rem;
+        }
+
+        .service-navigation {
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .service-next :global(.service-next-image) {
+            display: none;
+        }
+
+        .service-next-info {
+            text-align: right;
+        }
+
+        .service-next-info strong {
+            font-size: 1.125rem;
+        }
+
+        .service-next-arrow {
+            width: 44px;
+            font-size: 1.5rem;
+        }
+    }
+</style>

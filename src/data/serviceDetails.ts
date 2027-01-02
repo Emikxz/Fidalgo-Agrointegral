@@ -16,10 +16,8 @@ export const serviceDetails = {
         ],
 
         applications: [
-            "Aplicación de herbicidas.",
-            "Aplicación de fungicidas.",
-            "Aplicación de insecticidas.",
-            "Aplicación de fertilizantes foliares.",
+            "Aplicaciones de cobertura total del lote.",
+            "Aplicaciones de limpieza de alambrados.",
         ],
 
         process: [
@@ -29,7 +27,7 @@ export const serviceDetails = {
             "Realización de la aplicación mediante el dron.",
         ],
 
-        equipment: ["Dron agrícola equipado con sistema de pulverización."],
+        equipment: ["DJI AGRAS T100 equipado con sistema de pulverización."],
 
         results: [
             "Aplicación sobre la superficie planificada.",
@@ -65,7 +63,7 @@ export const serviceDetails = {
             "Distribución aérea de las semillas mediante el dron.",
         ],
 
-        equipment: ["Dron agrícola equipado con sistema de distribución de semillas."],
+        equipment: ["DJI AGRAS T100 equipado con sistema de distribución de semillas."],
 
         results: [
             "Distribución de semillas sobre la superficie planificada.",
@@ -84,14 +82,13 @@ export const serviceDetails = {
             "Permite optimizar el uso de productos agrícolas.",
             "Reduce las aplicaciones innecesarias.",
             "Permite realizar tratamientos localizados.",
-            "Contribuye a reducir el impacto ambiental.",
         ],
 
         applications: [
             "Control localizado de malezas.",
             "Tratamiento de sectores afectados por plagas.",
             "Aplicación en zonas previamente identificadas mediante mapeo.",
-            "Tratamiento diferenciado dentro de un mismo lote.",
+            "Tratamiento de tasa variable en un mismo lote.",
         ],
 
         process: [
@@ -103,16 +100,17 @@ export const serviceDetails = {
         ],
 
         equipment: [
-            "Dron equipado para el relevamiento aéreo.",
+            "DJI Mavic 3 Multispectral para el relevamiento aéreo.",
             "Software de procesamiento y análisis de imágenes.",
-            "Dron agrícola equipado con sistema de pulverización.",
+            "DJI AGRAS T100 equipado con sistema de pulverización.",
         ],
 
         results: [
             "Identificación de las zonas que requieren tratamiento.",
             "Aplicación limitada a los sectores seleccionados.",
-            "Posible reducción del consumo de productos agrícolas.",
+            "Notable reducción en el consumo de insumos.",
             "Registro espacial de las áreas identificadas.",
+            "Potenciamiento de zonas de alto rendimiento mediante tasa variable.",
         ],
 
         imageAlt:
@@ -148,7 +146,7 @@ export const serviceDetails = {
         ],
 
         equipment: [
-            "Dron equipado para el relevamiento aéreo.",
+            "DJI Mavic 3 Multispectral para el relevamiento aéreo.",
             "Software de procesamiento y análisis de imágenes.",
         ],
 

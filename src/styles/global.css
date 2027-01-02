@@ -69,6 +69,20 @@ body {
     background-color: var(--color-white);
 
     min-height: 100vh; /* Establece una altura mínima equivalente a la ventana. */
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+main:has(.service-hero),
+article:has(> .service-hero) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 img,

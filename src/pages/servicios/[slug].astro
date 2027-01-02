@@ -1,35 +1,33 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { services } from "../../data/services";
+import ServiceHero from "../../components/ServiceHero.astro";
 
 /**
  * Genera una página estática por cada servicio del catálogo.
  */
 export function getStaticPaths() {
-    return services.map((service) => ({
+    return services.map((service, index) => ({
         params: { slug: service.slug },
-        props: { service },
+        props: {
+            service,
+            serviceIndex: index,
+            nextService: services[(index + 1) % services.length],
+        },
     }));
 }
 
 interface Props {
     service: (typeof services)[number];
+    serviceIndex: number;
+    nextService: (typeof services)[number];
 }
 
-const { service } = Astro.props;
+const { service, serviceIndex, nextService } = Astro.props;
 ---
 
 <BaseLayout title={service.name} description={service.description}>
-    <article class="container">
-        <h1>{service.name}</h1>
-        <p>{service.description}</p>
-
-        <a href="/#servicios">Volver a los servicios</a>
+    <article>
+        <ServiceHero service={service} serviceIndex={serviceIndex} nextService={nextService} />
     </article>
 </BaseLayout>
-
-<style>
-    article {
-        padding-block: 64px;
-    }
-</style>
