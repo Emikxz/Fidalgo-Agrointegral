@@ -16,15 +16,19 @@ function initHeader(header: HTMLElement): void {
     const navLinks = header.querySelectorAll<HTMLAnchorElement>(".nav-link");
 
     /**
-     * Actualiza el enlace activo según la sección indicada en la URL.
+     * Actualiza el enlace activo según la página o sección actual.
      */
     function updateActiveLink(): void {
         const hash = window.location.hash;
 
         const currentHash = !hash || hash === "#contenido" ? "#inicio" : hash;
 
+        const isHome = window.location.pathname === "/";
+        const isService = window.location.pathname.startsWith("/servicios/");
+
         navLinks.forEach((link) => {
-            const isActive = window.location.pathname === "/" && link.hash === currentHash;
+            const isActive =
+                (isHome && link.hash === currentHash) || (isService && link.hash === "#servicios");
 
             if (isActive) {
                 link.setAttribute("aria-current", "location");

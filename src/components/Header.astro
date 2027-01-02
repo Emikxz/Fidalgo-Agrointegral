@@ -5,12 +5,16 @@ import { navigationLinks } from "../data/navigation";
 import { company } from "../data/company";
 
 /**
- * Determina si estamos en la página principal
+ * Determina si estamos en una página con un Hero
+ * que permite superponer el Header.
  */
 const isHome = Astro.url.pathname === "/";
+const isService = Astro.url.pathname.startsWith("/servicios/");
+
+const hasOverlay = isHome || isService;
 ---
 
-<header class:list={["header", { "header-overlay": isHome }]}>
+<header class:list={["header", { "header-overlay": hasOverlay }]}>
     <div class="container header-content">
         <!-- Logo corporativo -->
         <a href="/" class="header-logo" aria-label={`${company.name} - Inicio`}>

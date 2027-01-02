@@ -29,7 +29,7 @@ const whatsappUrl = generateWhatsAppUrl(company.contact.whatsapp, message);
     class:list={["whatsapp-button", variant]}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={`${label} por WhatsApp`}
+    aria-label={label.includes("WhatsApp") ? label : `${label} por WhatsApp`}
     aria-describedby="new-tab-description"
 >
     <WhatsAppIcon width={24} height={24} fill="currentColor" aria-hidden="true" />

@@ -5,6 +5,7 @@ export interface Service {
     name: string;
     slug: string; // Es la parte de una URL que identifica un contenido mediante un texto legible.
     description: string;
+    heroDescription: string;
 }
 
 /**
@@ -30,23 +31,30 @@ export const services = [
         name: "Pulverización",
         slug: "pulverizacion",
         description: "Aplicación de productos agrícolas mediante drones.",
+        heroDescription:
+            "Aplicamos productos agrícolas desde el aire, sin pasar maquinaria sobre el cultivo.",
     },
     {
         name: "Siembra",
         slug: "siembra",
         description: "Distribución aérea de semillas mediante drones.",
+        heroDescription: "Distribuimos semillas desde el aire, incluso en zonas de difícil acceso.",
     },
     {
         name: "Aplicación selectiva",
         slug: "aplicacion-selectiva",
         description:
             "Aplicación localizada de productos en zonas identificadas mediante un mapeo previo.",
+        heroDescription:
+            "Aplicamos insumos donde el cultivo los necesita, ajustando la dosis en cada zona.",
     },
     {
         name: "Mapeo",
         slug: "mapeo",
         description:
             "Relevamiento aéreo y generación de mapas para el análisis de terrenos agrícolas.",
+        heroDescription:
+            "Analizamos el estado de tus cultivos mediante imágenes aéreas multiespectrales.",
     },
 ] as const satisfies readonly Service[];
 
