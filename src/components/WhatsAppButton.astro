@@ -54,7 +54,8 @@ const whatsappUrl = generateWhatsAppUrl(company.contact.whatsapp, message);
         line-height: 1.2;
 
         text-decoration: none;
-        white-space: nowrap;
+        max-width: 100%;
+        text-align: center;
 
         transition:
             background-color var(--transition-normal),
@@ -63,6 +64,14 @@ const whatsappUrl = generateWhatsAppUrl(company.contact.whatsapp, message);
             padding var(--transition-normal);
     }
 
+    .whatsapp-button span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .whatsapp-button :global(svg) {
+        flex-shrink: 0;
+    }
     /* ---------- VARIANTE PRINCIPAL ---------- */
 
     .whatsapp-button.primary {
